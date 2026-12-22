@@ -1,0 +1,36 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - tutor-network
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=postgresql://tutor_user:tutor_pass@database:5432/tutor_db
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - FRONTEND_ORIGIN=http://localhost:3000
+    depends_on:
+      - database
+    networks:
+      - tutor-network
+
+  database:
+    build: ./database
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - tutor-network
+
+networks:
+  tutor-network:
+    driver: bridge
+
+volumes:
+  db_data:

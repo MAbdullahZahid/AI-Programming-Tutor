@@ -1,0 +1,5 @@
+FROM postgres:15
+ENV POSTGRES_USER=tutor_user
+ENV POSTGRES_PASSWORD=tutor_pass
+ENV POSTGRES_DB=tutor_db
+EXPOSE 5432

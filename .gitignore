@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+backend/.env
+backend/.env.example
+
+# Node
+node_modules/
+frontend/.env
+frontend/dist/
+
+
+# Misc
+.DS_Store
+*.log
+
+.env
+.env.*
+!.env.example
